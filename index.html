@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Valentine 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #ff758c);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .page {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .page.active {
+            display: flex;
+        }
+        /* Page 1 - Main */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            width: 380px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            animation: popIn 0.8s ease;
+            border: 3px solid rgba(255, 75, 110, 0.3);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .heart-icon {
+            font-size: 60px;
+            animation: pulse 1.5s ease infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        h1 {
+            color: #ff4b6e;
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        .main-btn {
+            padding: 14px 30px;
+            border: none;
+            background: linear-gradient(135deg, #ff4b6e, #ff758c);
+            color: white;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 75, 110, 0.4);
+            font-weight: 600;
+        }
+        .main-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 75, 110, 0.6);
+        }
+        .surprise {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4b6e;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question-box {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+        .question {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 50px;
+        }
+        .yes-btn {
+            background: linear-gradient(135deg, #28a745, #5cb85c);
+            padding: 12px 25px;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+        }
+        .no-btn {
+            background: linear-gradient(135deg, #dc3545, #ff6b6b);
+            padding: 12px 25px;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: absolute;
+            left: calc(50% + 60px);
+            font-weight: 600;
+        }
+        .final-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #ff4b6e;
+            font-weight: 600;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        /* Page 2 - Regret */
+        .regret-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease;
+            border: 3px solid rgba(255, 75, 110, 0.3);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sad-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: swing 2s ease infinite;
+        }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .regret-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #ff4b6e;
+            margin-bottom: 20px;
+        }
+        .regret-text {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+        .regret-list {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        .regret-list li {
+            color: #666;
+            margin: 10px 0;
+            font-size: 14px;
+            position: relative;
+        }
+        .regret-list li::before {
+            content: '💔';
+            position: absolute;
+            left: -25px;
+        }
+        .ok-btn {
+            padding: 14px 40px;
+            border: none;
+            background: linear-gradient(135deg, #ff4b6e, #ff758c);
+            color: white;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 75, 110, 0.4);
+            margin-top: 15px;
+        }
+        .ok-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(255, 75, 110, 0.6);
+        }
+        /* Page 3 - Celebration */
+        .celebration-page {
+            flex-direction: column;
+            padding: 30px 20px;
+        }
+        .celebration-header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .celebration-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+        .celebration-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+        }
+        .days-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+        }
+        .day-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            transition: all 0.5s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .day-card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .day-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff4b6e;
+        }
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff4b6e, #ff758c, #ff7eb3);
+        }
+        .day-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 2s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .day-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #ff4b6e;
+            margin-bottom: 10px;
+        }
+        .day-date {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .day-message {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .day-card:nth-child(1) .day-icon { animation-delay: 0s; }
+        .day-card:nth-child(2) .day-icon { animation-delay: 0.2s; }
+        .day-card:nth-child(3) .day-icon { animation-delay: 0.4s; }
+        .day-card:nth-child(4) .day-icon { animation-delay: 0.6s; }
+        .day-card:nth-child(5) .day-icon { animation-delay: 0.8s; }
+        .day-card:nth-child(6) .day-icon { animation-delay: 1s; }
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            animation: floatUp 6s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 1.5s ease forwards;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .love-you-text {
+            text-align: center;
+            margin-top: 40px;
+            animation: glow 2s ease infinite;
+        }
+        .love-you-text h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 60px rgba(255,75,110,0.5); }
+        }
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .final-promise {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease;
+        }
+        .final-promise p {
+            color: #ff4b6e;
+            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+<!-- Floating Hearts Background -->
+<div id="hearts-bg"></div>
+<!-- Page 1: Main -->
+<div class="page active" id="page1">
+    <div class="container">
+        <div class="heart-icon">💖</div>
+        <h1>Happy Valentine's 💖Puchke..</h1>
+        <p>You make my world brighter every single day ✨</p>
+        <button class="main-btn" onclick="showSurprise()">Click for Surprise 💝</button>
+        <div class="surprise" id="surprise">
+            ✨ I choose you — today, tomorrow & always ❤️ ✨
+        </div>
+        <div class="question-box" id="questionBox">
+            <div class="question">
+                Will you be able to tolerate me for a lifetime as my partner? 😌❤️
+            </div>
+            <div class="btns">
+                <button class="yes-btn" onclick="sayYes()">YES 💍</button>
+                <button class="no-btn" id="noBtn">NO 😜</button>
+            </div>
+        </div>
+        <div class="final-message" id="finalMessage">
+            babyy .. you have no option 😉<br>
+            so let's build a future full of love, laughter,<br>
+            fights, care, and endless togetherness 💞<br>
+            <br>I promise to choose you every single day 🫶
+            <br><br>
+            <button class="main-btn" onclick="goToRegret()" style="font-size:14px; padding:10px 25px;">
+                Click to Continue 💕
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Page 2: Regret -->
+<div class="page" id="page2">
+    <div class="regret-container">
+        <div class="sad-icon">🥺</div>
+        <h2 class="regret-title">A Little Regret...</h2>
+        <p class="regret-text">
+            Baby, I feel sad that we couldn't celebrate these special days together before... 😔
+        </p>
+        <ul class="regret-list">
+            <li>We couldn't give each other roses on Rose Day</li>
+            <li>I couldn't propose to you romantically on Propose Day</li>
+            <li>We didn't share chocolates on Chocolate Day</li>
+            <li>No cute teddy was gifted on Teddy Day</li>
+            <li>We missed those warm hugs on Hug Day</li>
+            <li>And those sweet kisses on Kiss Day...</li>
+        </ul>
+        <p class="regret-text">
+            you know baby what? agar ap mujhe maf kroge <br>
+            <strong>Then i have something more special for you but please read carefully my emotions for you🥹! 💖</strong>
+        </p>
+        <button class="ok-btn" onclick="goToCelebration()">Try this baby💕</button>
+    </div>
+</div>
+<!-- Page 3: Celebration -->
+<div class="page" id="page3">
+    <div class="celebration-page">
+        <div class="celebration-header">
+            <h1>🎉 Our Valentine Week Celebration! 🎉</h1>
+            <p>Every day with you is a celebration, but let's make these extra special! 💖</p>
+        </div>
+        <div class="days-container" id="daysContainer">
+            <!-- Rose Day -->
+            <div class="day-card" data-day="1">
+                <div class="day-icon">🌹</div>
+                <h3 class="day-name">Rose Day</h3>
+                <p class="day-date">7th February</p>
+                <p class="day-message">A rose for my rose 🌹 You are the most beautiful flower in my life's garden. Red for love, white for peace, pink for happiness - you give me all!</p>
+            </div>
+            <!-- Propose Day -->
+            <div class="day-card" data-day="2">
+                <div class="day-icon">💍</div>
+                <h3 class="day-name">Propose Day</h3>
+                <p class="day-date">8th February</p>
+                <p class="day-message">I may not have a ring right now, but I have a heart full of love for you. Will you be mine forever? 💕</p>
+            </div>
+            <!-- Chocolate Day -->
+            <div class="day-card" data-day="3">
+                <div class="day-icon">🍫</div>
+                <h3 class="day-name">Chocolate Day</h3>
+                <p class="day-date">9th February</p>
+                <p class="day-message">Life is like a box of chocolates, and you're the sweetest one! 🍫 You make my life delicious in every way!</p>
+            </div>
+            <!-- Teddy Day -->
+            <div class="day-card" data-day="4">
+                <div class="day-icon">🐧</div>
+                <h3 class="day-name">penguine Day</h3>
+                <p class="day-date">10th February</p>
+                <p class="day-message">This is as cute as you!  i know you like teddy but this is similar to you , remember my arms are around you, always protecting you!</p>
+            </div>
+            <!-- Hug Day -->
+            <div class="day-card" data-day="5">
+                <div class="day-icon">🤗</div>
+                <h3 class="day-name">Hug Day</h3>
+                <p class="day-date">12th February</p>
+                <p class="day-message">Sending you the warmest virtual hug! 🤗 In your arms is my favorite place to be. Your hugs heal everything!</p>
+            </div>
+            <!-- Kiss Day -->
+            <div class="day-card" data-day="6">
+                <div class="day-icon">😘</div>
+                <h3 class="day-name">Kiss Day</h3>
+                <p class="day-date">13th February</p>
+                <p class="day-message">A kiss is a secret told to the mouth instead of the ear 💋 Your kisses are my favorite form of communication!</p>
+            </div>
+        </div>
+        <div class="love-you-text">
+            <h2>💕 I Love You Forever 💕</h2>
+        </div>
+        <div class="final-promise">
+            <p>
+                🌟 Every day with you is Valentine's Day 🌟<br><br>
+                I promise to make each moment special, each day memorable,<br>
+                and each memory beautiful with you! 💖<br><br>
+                <strong>You are my today and all of my tomorrows! 💕</strong>
+            </p>
+        </div>
+    </div>
+</div>
+<script>
+    // Show Surprise
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+        document.getElementById("questionBox").style.display = "block";
+        createSparkles();
+    }
+    // Say Yes
+   function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+        document.getElementById("questionBox").style.display = "block";
+    }
+
+      // Say Yes
+    function sayYes() {
+        document.getElementById("finalMessage").style.display = "block";
+        document.getElementById("questionBox").style.display = "none";
+        createConfetti();
+    }
+
+    // NO button super runaway logic 😈 - Impossible to catch!
+    const noBtn = document.getElementById("noBtn");
+    let noBtnAttempts = 0;
+    const funnyMessages = [
+        "Nice try! But you can't say NO! 😜💖",
+        "Nope! Not happening! 🙈💕",
+        "The button said: 'I'm too fast for you!' 🏃💨",
+        "Catch me if you can! 😎💘",
+        "You'll never catch me! 🤭💞",
+        "Keep trying, babe! 😂❤️",
+        "I'm like a ninja! 🥷💕",
+        "No escape from love! 😘💖"
+    ];
+
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("focus", moveButton);
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveButton();
+    });
+
+    // Track mouse movement and escape before cursor reaches
+    document.addEventListener("mousemove", (e) => {
+        if (!noBtn.style.display || noBtn.style.display !== 'none') {
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) + 
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+
+            // If cursor is within 80px, run away!
+            if (distance < 80) {
+                moveButton();
+            }
+        }
+    });
+
+    function moveButton() {
+        const container = document.querySelector('.container');
+        const containerRect = container.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        
+        // Calculate available space
+        const margin = 10;
+        const btnWidth = btnRect.width;
+        const btnHeight = btnRect.height;
+        
+        // Random positions within the container
+        const maxX = (containerRect.width / 2) - btnWidth - margin;
+        const maxY = 80;
+        
+        // Random direction with more variance
+        const x = (Math.random() - 0.5) * 2 * maxX;
+        const y = (Math.random() - 0.5) * 2 * maxY;
+        
+        // Apply instant movement (no transition for impossible catching)
+        noBtn.style.transition = 'none';
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        
+        // Re-enable transition for smooth hover effect later
+        setTimeout(() => {
+            noBtn.style.transition = 'all 0.1s ease';
+        }, 50);
+
+        noBtnAttempts++;
+    }
+
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveButton();
+        const randomMsg = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+        
+        // Show a floating message instead of alert for better UX
+        showFloatingMessage(randomMsg);
+    });
+
+    function showFloatingMessage(msg) {
+        const floatingMsg = document.createElement('div');
+        floatingMsg.textContent = msg;
+        floatingMsg.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff4b6e, #ff758c);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 75, 110, 0.5);
+            z-index: 9999;
+            animation: popIn 0.3s ease;
+        `;
+        document.body.appendChild(floatingMsg);
+        setTimeout(() => {
+            floatingMsg.style.animation = 'fadeOut 0.5s ease forwards';
+            setTimeout(() => floatingMsg.remove(), 500);
+        }, 1500);
+    }
+
+    // Page Navigation
+    function goToRegret() {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.add("active");
+        window.scrollTo(0, 0);
+    }
+    function goToCelebration() {
+        document.getElementById("page2").classList.remove("active");
+        document.getElementById("page3").classList.add("active");
+        window.scrollTo(0, 0);
+        showDayCards();
+        createConfetti();
+    }
+    // Show day cards one by one
+    function showDayCards() {
+        const cards = document.querySelectorAll('.day-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('show');
+                createSparklesAtElement(card);
+            }, index * 500);
+        });
+    }
+    // Create Sparkles
+    function createSparkles() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }, i * 50);
+        }
+    }
+    // Create Sparkles at Element
+    function createSparklesAtElement(element) {
+        const rect = element.getBoundingClientRect();
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = rect.left + Math.random() * rect.width + 'px';
+                sparkle.style.top = rect.top + Math.random() * rect.height + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }, i * 30);
+        }
+    }
+    // Create Confetti
+    function createConfetti() {
+        const colors = ['#ff4b6e', '#ff758c', '#ff7eb3', '#ffd700', '#ff69b4', '#87ceeb'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }, i * 50);
+        }
+    }
+    // Floating hearts background
+    function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        const hearts = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '💞'];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 25 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createFloatingHeart, 400);
+    // Initial hearts
+    for (let i = 0; i < 5; i++) {
+        setTimeout(createFloatingHeart, i * 200);
+    }
+</script>
+</body>
+</html>
